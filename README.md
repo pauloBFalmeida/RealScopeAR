@@ -8,3 +8,11 @@ Jogo de AR
 
 Background:
 ["CASA City Logo"](https://skfb.ly/opnRT) by digitalurban is licensed under [Creative Commons Attribution](http://creativecommons.org/licenses/by/4.0/).
+
+# Referências
+
+## Duas Janelas
+
+Vídeo de explicação sobre renderizar múltiplas cameras [youtube](https://www.youtube.com/watch?v=Ln4E_2ZLLL4)
+
+Explicação de como utilizar e ajustar as múltiplas janelas [readme do git](https://github.com/geegaz/Multiple-Windows-tutorial?tab=readme-ov-file#introduction)

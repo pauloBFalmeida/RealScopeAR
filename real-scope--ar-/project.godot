@@ -11,5 +11,34 @@ config_version=5
 [application]
 
 config/name="Real Scope: AR"
+run/main_scene="uid://bgacrv1ux3no1"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+DebugMenu="*res://addons/debug_menu/debug_menu.tscn"
+
+[display]
+
+window/size/viewport_width=2560
+window/size/viewport_height=1440
+window/size/window_width_override=1800
+window/size/window_height_override=860
+window/subwindows/embed_subwindows=false
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/debug_menu/plugin.cfg")
+
+[layer_names]
+
+3d_render/layer_1="Geral"
+3d_render/layer_2="Janelas"
+3d_render/layer_3="Interiores"
+
+[rendering]
+
+occlusion_culling/bvh_build_quality=1
+lightmapping/size/viewport_height=648
+lightmapping/size/viewport_width=2560
