@@ -1,9 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://bgacrv1ux3no1"]
+[gd_scene load_steps=9 format=3 uid="uid://bgacrv1ux3no1"]
 
 [ext_resource type="Texture2D" uid="uid://c2d0vmid7y6hc" path="res://Assets/hdri/overcast_soil_puresky_2k.hdr" id="1_k1vlp"]
 [ext_resource type="PackedScene" uid="uid://bn2g4p8g7atfq" path="res://Assets/Predios/full_gameready_city_buildings.glb" id="1_q08lo"]
 [ext_resource type="PackedScene" uid="uid://dqtqyoivpmwws" path="res://Assets/PrediosBackground/casa_city.glb" id="2_folum"]
-[ext_resource type="PackedScene" uid="uid://cx1r4hn6ltw20" path="res://Player/jogador.tscn" id="3_folum"]
 [ext_resource type="Script" uid="uid://5k1qr7aa76nr" path="res://Scripts/jogador.gd" id="5_awfow"]
 [ext_resource type="Script" uid="uid://blcj5sog52k8u" path="res://Scripts/sub_viewport_scope.gd" id="6_awfow"]
 
@@ -33,24 +32,11 @@ fog_depth_end = 380.0
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_f5w0u")
 
-[node name="prediosBackground2" parent="." instance=ExtResource("2_folum")]
-transform = Transform3D(1.3306334, -0.014176747, 9.911065, 0.06945574, 9.99976, 0.0049786842, -9.910833, 0.068175554, 1.3307002, 0, 0.025, 897.209)
-
 [node name="prediosBackground" parent="." instance=ExtResource("2_folum")]
-transform = Transform3D(9.897703, -0.03454964, 1.4262896, 0.034906518, 9.999939, 0, -1.4262809, 0.004978679, 9.897763, -1122.16, 14.899, 318.988)
-visible = false
+transform = Transform3D(1.3306334, -0.014176747, 9.911065, 0.06945574, 9.99976, 0.0049786842, -9.910833, 0.068175554, 1.3307002, 0, 0.025, 897.209)
 
 [node name="prediosProximos" parent="." instance=ExtResource("1_q08lo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0983727, 1.1920929e-07, 0.029824257)
-
-[node name="Jogador" parent="." instance=ExtResource("3_folum")]
-transform = Transform3D(-0.009529401, 0, 0.9999547, 0, 1, 0, -0.9999547, 0, -0.009529401, 42.727417, 26.96383, -20.404713)
-visible = false
-
-[node name="Camera3D" parent="Jogador" index="1"]
-transform = Transform3D(1, 1.7275358e-09, 3.4152237e-11, -1.7275358e-09, 0.9992187, 0.03952141, 3.4152237e-11, -0.03952141, 0.9992187, 0, 1.7960644, -0.3544197)
-visible = false
-current = false
 
 [node name="Jogador2" type="Node3D" parent="." node_paths=PackedStringArray("camera")]
 transform = Transform3D(-1.0000001, 0, -8.7422784e-08, 0, 1, 0, 8.7422784e-08, 0, -1.0000001, 12.87521, 19.680752, -41.60533)
@@ -98,5 +84,3 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11, 
 cull_mask = 1048573
 fov = 30.0
 far = 2000.0
-
-[editable path="Jogador"]
