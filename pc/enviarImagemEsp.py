@@ -1,7 +1,7 @@
 import asyncio
 import websockets
 
-import mss
+import argparse
 
 import win32gui
 import win32ui
@@ -11,33 +11,35 @@ from PIL import Image
 import numpy as np
 import io 
 
-ESP32_IP = "192.168.137.39"
+# ---------- Configs ----------
 ESP32_PORT = 81
 SCREEN_WIDTH = 240
 SCREEN_HEIGHT = 240
-JPEG_QUALITY = 40 
+JPEG_QUALITY = 50
 TARGET_FPS = 20
+# --------------------
 
+def setup_screen_capture(window_name):
+    global hwnd, saveDC, saveBitMap
+    hwnd = win32gui.FindWindow(None, window_name)
 
-hwnd = win32gui.FindWindow(None, 'Scope')
+    # Uncomment the following line if you use a high DPI display or >100% scaling size
+    # windll.user32.SetProcessDPIAware()
 
-# Uncomment the following line if you use a high DPI display or >100% scaling size
-# windll.user32.SetProcessDPIAware()
+    left, top, right, bot = win32gui.GetClientRect(hwnd)
+    w = right - left
+    h = bot - top
 
-left, top, right, bot = win32gui.GetClientRect(hwnd)
-w = right - left
-h = bot - top
+    hwndDC = win32gui.GetWindowDC(hwnd)
+    mfcDC  = win32ui.CreateDCFromHandle(hwndDC)
+    saveDC = mfcDC.CreateCompatibleDC()
 
-hwndDC = win32gui.GetWindowDC(hwnd)
-mfcDC  = win32ui.CreateDCFromHandle(hwndDC)
-saveDC = mfcDC.CreateCompatibleDC()
+    saveBitMap = win32ui.CreateBitmap()
+    saveBitMap.CreateCompatibleBitmap(mfcDC, w, h)
 
-saveBitMap = win32ui.CreateBitmap()
-saveBitMap.CreateCompatibleBitmap(mfcDC, w, h)
+    saveDC.SelectObject(saveBitMap)
 
-saveDC.SelectObject(saveBitMap)
-
-def capture_screen():
+def capture_screen() -> Image:
     # grab screen
     result = windll.user32.PrintWindow(hwnd, saveDC.GetSafeHdc(), 3)
 
@@ -60,45 +62,56 @@ def capture_screen():
     
     return im
 
+async def sender(websocket):
+    """Intern Loop: send screen frames while the socket is open."""
+    while True:
+        img = capture_screen()
+        buf = io.BytesIO()
+        img.save(buf, format="JPEG", quality=JPEG_QUALITY)
+        jpeg_data = buf.getvalue()
 
-async def send_screen():
-    uri = f"ws://{ESP32_IP}:{ESP32_PORT}"
-    
-    while True: 
+        await websocket.send(f"JPEG_FRAME_SIZE:{len(jpeg_data)}")
+        await websocket.send(jpeg_data)
+        await asyncio.sleep(1 / TARGET_FPS)
+
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Screen Stream for ESP32 via WebSocket")
+    parser.add_argument(
+        "-i", "--esp_ip",
+        default="192.168.137.39",
+        help="ESP IP (ex: \"192.168.0.1\")")
+    parser.add_argument(
+        "-w", "--win_name",
+        default="Scope",
+        help="Window Name (ex: \"Scope\")")
+    return parser.parse_args()
+
+async def main():
+    args = parse_args()
+    ESP32_IP = args.esp_ip
+    WINDOW_NAME = args.win_name
+
+    setup_screen_capture(WINDOW_NAME)
+
+    URI = f"ws://{ESP32_IP}:{ESP32_PORT}"
+
+    while True:
         try:
-            print(f"Connetting to ESP32: {uri}")
-            async with websockets.connect(uri, ping_interval=None) as websocket:
-                print("Connection Succes! sending Screen Image...")
+            print("Connecting to ESP32 …")
+            async with websockets.connect(URI, ping_interval=None) as ws:
+                print("Connection Succes! starting stream...")
+                # keep sending images to esp32
+                await sender(ws)
 
-                img = capture_screen()
-                buffer = io.BytesIO()
-                img.save(buffer, format="JPEG", quality=JPEG_QUALITY)
-                jpeg_data = buffer.getvalue()
-
-                await websocket.send(f"JPEG_FRAME_SIZE:{len(jpeg_data)}")
-                await websocket.send(jpeg_data)
-                await asyncio.sleep(1 / TARGET_FPS)
-
-                # with mss.mss() as sct:
-                #     monitor = sct.monitors[1]
-                #     while True:
-                #         sct_img = sct.grab(monitor)
-                #         resized_img = Image.frombytes("RGB", sct_img.size, sct_img.bgra, "raw", "BGRX").resize((SCREEN_WIDTH, SCREEN_HEIGHT), Image.Resampling.LANCZOS)
-                        
-                #         buffer = io.BytesIO()
-                #         resized_img.save(buffer, format="JPEG", quality=JPEG_QUALITY)
-                #         jpeg_data = buffer.getvalue()
-
-                #         await websocket.send(f"JPEG_FRAME_SIZE:{len(jpeg_data)}")
-                #         await websocket.send(jpeg_data)
-                #         await asyncio.sleep(1 / TARGET_FPS)
-
-        except websockets.exceptions.ConnectionClosed as e:
-            print(f"Connection Closed: {e}. Trying again...")
-            await asyncio.sleep(2) 
+        except (websockets.ConnectionClosed, OSError) as e:
+            print(f"Connection lost ({e})  – retrying in 2s ...")
+            await asyncio.sleep(2)
         except Exception as e:
-            print(f"Some error happen: {e}")
+            print(f"Unexpected error: {e}")
             await asyncio.sleep(2)
 
+
+
 if __name__ == "__main__":
-    asyncio.run(send_screen())
+    asyncio.run(main())
