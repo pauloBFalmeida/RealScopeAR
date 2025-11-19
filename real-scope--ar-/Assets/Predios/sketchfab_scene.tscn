@@ -1,8 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://lld5nsxo4twk"]
-
-[ext_resource type="PackedScene" uid="uid://bn2g4p8g7atfq" path="res://Assets/Predios/full_gameready_city_buildings.glb" id="1_h68wl"]
-
-[node name="Sketchfab_Scene" instance=ExtResource("1_h68wl")]
-
-[node name="Object_121" parent="Sketchfab_model/root/GLTF_SceneRootNode/Urban Sprawl 2_0" index="117"]
-layers = 2

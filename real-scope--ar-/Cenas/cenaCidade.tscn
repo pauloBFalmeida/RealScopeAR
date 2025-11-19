@@ -1,10 +1,12 @@
-[gd_scene load_steps=9 format=3 uid="uid://bgacrv1ux3no1"]
+[gd_scene load_steps=11 format=3 uid="uid://bgacrv1ux3no1"]
 
 [ext_resource type="Texture2D" uid="uid://c2d0vmid7y6hc" path="res://Assets/hdri/overcast_soil_puresky_2k.hdr" id="1_k1vlp"]
-[ext_resource type="PackedScene" uid="uid://bn2g4p8g7atfq" path="res://Assets/Predios/full_gameready_city_buildings.glb" id="1_q08lo"]
 [ext_resource type="PackedScene" uid="uid://dqtqyoivpmwws" path="res://Assets/PrediosBackground/casa_city.glb" id="2_folum"]
+[ext_resource type="PackedScene" uid="uid://k5taplvak5q0" path="res://Props/cidade/predios_proximos.tscn" id="3_f5w0u"]
 [ext_resource type="Script" uid="uid://5k1qr7aa76nr" path="res://Scripts/jogador.gd" id="5_awfow"]
+[ext_resource type="Script" uid="uid://bpgn4hk741yu5" path="res://Scripts/camera_player.gd" id="5_f5w0u"]
 [ext_resource type="Script" uid="uid://blcj5sog52k8u" path="res://Scripts/sub_viewport_scope.gd" id="6_awfow"]
+[ext_resource type="Script" uid="uid://uf8ewtvxuuq7" path="res://Scripts/pivot_cam_scope.gd" id="6_f5w0u"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_mnkuc"]
 panorama = ExtResource("1_k1vlp")
@@ -35,25 +37,25 @@ environment = SubResource("Environment_f5w0u")
 [node name="prediosBackground" parent="." instance=ExtResource("2_folum")]
 transform = Transform3D(1.3306334, -0.014176747, 9.911065, 0.06945574, 9.99976, 0.0049786842, -9.910833, 0.068175554, 1.3307002, 0, 0.025, 897.209)
 
-[node name="prediosProximos" parent="." instance=ExtResource("1_q08lo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0983727, 1.1920929e-07, 0.029824257)
+[node name="PrediosProximos" parent="." instance=ExtResource("3_f5w0u")]
 
 [node name="Jogador2" type="Node3D" parent="." node_paths=PackedStringArray("camera")]
 transform = Transform3D(-1.0000001, 0, -8.7422784e-08, 0, 1, 0, 8.7422784e-08, 0, -1.0000001, 12.87521, 19.680752, -41.60533)
 script = ExtResource("5_awfow")
-camera = NodePath("WindowScope/SubViewportContainer/SubViewportScope/Camera3D2")
+camera = NodePath("../WindowScope/SubViewportContainer/SubViewportScope/pivotCamScope/CameraScope")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Jogador2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2620567, 0)
+transform = Transform3D(1, 0, 7.1054274e-15, 0, 1, 0, -7.1054274e-15, 0, 1, 0, 1.2620564, 0.8788605)
 size = Vector3(1, 1.7921143, 1)
 
-[node name="Camera3D" type="Camera3D" parent="Jogador2"]
+[node name="CameraPlayer" type="Camera3D" parent="Jogador2"]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 1.495, 0.25)
 cull_mask = 1048571
 current = true
 fov = 65.0
+script = ExtResource("5_f5w0u")
 
-[node name="WindowScope" type="Window" parent="Jogador2"]
+[node name="WindowScope" type="Window" parent="."]
 oversampling_override = 1.0
 title = "Scope"
 position = Vector2i(50, 50)
@@ -65,7 +67,7 @@ maximize_disabled = true
 min_size = Vector2i(240, 240)
 max_size = Vector2i(240, 240)
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="Jogador2/WindowScope"]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="WindowScope"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -74,13 +76,20 @@ grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="SubViewportScope" type="SubViewport" parent="Jogador2/WindowScope/SubViewportContainer"]
+[node name="SubViewportScope" type="SubViewport" parent="WindowScope/SubViewportContainer"]
+handle_input_locally = false
 size = Vector2i(240, 240)
 render_target_update_mode = 4
 script = ExtResource("6_awfow")
 
-[node name="Camera3D2" type="Camera3D" parent="Jogador2/WindowScope/SubViewportContainer/SubViewportScope"]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11, 12.096, 6.561)
+[node name="pivotCamScope" type="Node3D" parent="WindowScope/SubViewportContainer/SubViewportScope" node_paths=PackedStringArray("main_cam")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.87521, 21.175753, -41.85533)
+script = ExtResource("6_f5w0u")
+main_cam = NodePath("../../../../Jogador2/CameraPlayer")
+
+[node name="CameraScope" type="Camera3D" parent="WindowScope/SubViewportContainer/SubViewportScope/pivotCamScope"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8752146, -9.079753, -48.416332)
 cull_mask = 1048573
 fov = 30.0
-far = 2000.0
+near = 0.003
+far = 316.66
