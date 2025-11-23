@@ -1,0 +1,24 @@
+[gd_resource type="Environment" load_steps=4 format=3 uid="uid://crinigoqygsya"]
+
+[ext_resource type="Texture2D" uid="uid://c2d0vmid7y6hc" path="res://Assets/hdri/overcast_soil_puresky_2k.hdr" id="1_fid0w"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_mnkuc"]
+panorama = ExtResource("1_fid0w")
+
+[sub_resource type="Sky" id="Sky_awfow"]
+sky_material = SubResource("PanoramaSkyMaterial_mnkuc")
+
+[resource]
+background_mode = 2
+background_energy_multiplier = 0.4
+sky = SubResource("Sky_awfow")
+sky_rotation = Vector3(0, 0.8220501, 0)
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.43873677, 0.47310102, 0.52656204, 1)
+fog_light_energy = 0.63
+fog_density = 0.5321
+fog_sky_affect = 0.0
+fog_depth_curve = 17.75313
+fog_depth_begin = 0.0
+fog_depth_end = 380.0

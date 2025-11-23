@@ -36,6 +36,7 @@ enabled=PackedStringArray("res://addons/debug_menu/plugin.cfg")
 3d_render/layer_1="Geral"
 3d_render/layer_2="Janelas"
 3d_render/layer_3="Interiores"
+3d_render/layer_6="Far Background"
 
 [rendering]
 

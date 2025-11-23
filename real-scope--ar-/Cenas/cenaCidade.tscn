@@ -1,38 +1,17 @@
-[gd_scene load_steps=11 format=3 uid="uid://bgacrv1ux3no1"]
+[gd_scene load_steps=8 format=3 uid="uid://bgacrv1ux3no1"]
 
-[ext_resource type="Texture2D" uid="uid://c2d0vmid7y6hc" path="res://Assets/hdri/overcast_soil_puresky_2k.hdr" id="1_k1vlp"]
+[ext_resource type="Environment" uid="uid://crinigoqygsya" path="res://Props/cidade/cidade_Environment.tres" id="1_r8l8p"]
 [ext_resource type="PackedScene" uid="uid://dqtqyoivpmwws" path="res://Assets/PrediosBackground/casa_city.glb" id="2_folum"]
 [ext_resource type="PackedScene" uid="uid://k5taplvak5q0" path="res://Props/cidade/predios_proximos.tscn" id="3_f5w0u"]
 [ext_resource type="Script" uid="uid://5k1qr7aa76nr" path="res://Scripts/jogador.gd" id="5_awfow"]
 [ext_resource type="Script" uid="uid://bpgn4hk741yu5" path="res://Scripts/camera_player.gd" id="5_f5w0u"]
-[ext_resource type="Script" uid="uid://blcj5sog52k8u" path="res://Scripts/sub_viewport_scope.gd" id="6_awfow"]
 [ext_resource type="Script" uid="uid://uf8ewtvxuuq7" path="res://Scripts/pivot_cam_scope.gd" id="6_f5w0u"]
-
-[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_mnkuc"]
-panorama = ExtResource("1_k1vlp")
-
-[sub_resource type="Sky" id="Sky_awfow"]
-sky_material = SubResource("PanoramaSkyMaterial_mnkuc")
-
-[sub_resource type="Environment" id="Environment_f5w0u"]
-background_mode = 2
-background_energy_multiplier = 0.4
-sky = SubResource("Sky_awfow")
-sky_rotation = Vector3(0, 0.8220501, 0)
-fog_enabled = true
-fog_mode = 1
-fog_light_color = Color(0.43873677, 0.47310102, 0.52656204, 1)
-fog_light_energy = 0.63
-fog_density = 0.5321
-fog_sky_affect = 0.0
-fog_depth_curve = 17.75313
-fog_depth_begin = 0.0
-fog_depth_end = 380.0
+[ext_resource type="Environment" uid="uid://cudka5lj26d1l" path="res://Props/cidade/scope_cidade_Environment.tres" id="8_1nuil"]
 
 [node name="CenaCidade" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_f5w0u")
+environment = ExtResource("1_r8l8p")
 
 [node name="prediosBackground" parent="." instance=ExtResource("2_folum")]
 transform = Transform3D(1.3306334, -0.014176747, 9.911065, 0.06945574, 9.99976, 0.0049786842, -9.910833, 0.068175554, 1.3307002, 0, 0.025, 897.209)
@@ -50,7 +29,7 @@ size = Vector3(1, 1.7921143, 1)
 
 [node name="CameraPlayer" type="Camera3D" parent="Jogador2"]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 1.495, 0.25)
-cull_mask = 1048571
+cull_mask = 1048539
 current = true
 fov = 65.0
 script = ExtResource("5_f5w0u")
@@ -80,16 +59,16 @@ size_flags_vertical = 4
 handle_input_locally = false
 size = Vector2i(240, 240)
 render_target_update_mode = 4
-script = ExtResource("6_awfow")
 
 [node name="pivotCamScope" type="Node3D" parent="WindowScope/SubViewportContainer/SubViewportScope" node_paths=PackedStringArray("main_cam")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.87521, 21.175753, -41.85533)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 12.87521, 21.175753, -41.85533)
 script = ExtResource("6_f5w0u")
 main_cam = NodePath("../../../../Jogador2/CameraPlayer")
 
 [node name="CameraScope" type="Camera3D" parent="WindowScope/SubViewportContainer/SubViewportScope/pivotCamScope"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8752146, -9.079753, -48.416332)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.875, -9.08, -47)
 cull_mask = 1048573
-fov = 30.0
+environment = ExtResource("8_1nuil")
+fov = 15.0
 near = 0.003
-far = 316.66
+far = 1550.61

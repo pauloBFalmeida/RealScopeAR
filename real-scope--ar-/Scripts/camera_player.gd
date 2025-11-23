@@ -1,7 +1,9 @@
 extends Camera3D
 
+## limites verticais (x - baixo, y - cima)
 @export var view_vertical := Vector2 (-14.0, 30.0)
-@export var view_horizontal := Vector2 (-30.0, 17.0)
+## limites horizontais (x - direita, y - esquerda)
+@export var view_horizontal := Vector2 (-25.0, 17.0)
 
 @export var view_sensitivity := 0.02
 
