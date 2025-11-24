@@ -9,9 +9,14 @@ Jogo de AR
 Background:
 ["CASA City Logo"](https://skfb.ly/opnRT) by digitalurban is licensed under [Creative Commons Attribution](http://creativecommons.org/licenses/by/4.0/).
 
+## Veículos:
+["Nissan laurel c32"](https://skfb.ly/oOxPE) by EREMA_GEP is licensed under [Creative Commons Attribution](http://creativecommons.org/licenses/by/4.0/).
+
+
+
 # Referências
 
-## Duas Janelas
+## Godot Duas Janelas
 
 Vídeo de explicação sobre renderizar múltiplas cameras [youtube](https://www.youtube.com/watch?v=Ln4E_2ZLLL4)
 
