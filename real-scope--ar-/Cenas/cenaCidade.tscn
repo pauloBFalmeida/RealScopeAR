@@ -1,6 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://bgacrv1ux3no1"]
 
 [ext_resource type="Environment" uid="uid://crinigoqygsya" path="res://Props/cidade/cidade_Environment.tres" id="1_r8l8p"]
+[ext_resource type="PackedScene" uid="uid://dqtqyoivpmwws" path="res://Assets/Predios/PrediosBackground/casa_city.glb" id="2_folum"]
 [ext_resource type="PackedScene" uid="uid://k5taplvak5q0" path="res://Props/cidade/predios_proximos.tscn" id="3_f5w0u"]
 [ext_resource type="PackedScene" uid="uid://bch0364le75bv" path="res://Assets/Predios/PredioSolo/soloBuilding_img.glb" id="3_r8l8p"]
 [ext_resource type="Script" uid="uid://5k1qr7aa76nr" path="res://Scripts/jogador.gd" id="5_awfow"]
@@ -15,6 +16,9 @@ environment = ExtResource("1_r8l8p")
 
 [node name="prediosBackground" parent="." instance=ExtResource("2_folum")]
 transform = Transform3D(1.3306334, -0.014176747, 9.911065, 0.06945574, 9.99976, 0.0049786842, -9.910833, 0.068175554, 1.3307002, 0, 0.025, 897.209)
+
+[node name="PredioSolo" parent="." instance=ExtResource("3_r8l8p")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.040604, -0.21281385, 61.748497)
 
 [node name="PrediosProximos" parent="." instance=ExtResource("3_f5w0u")]
 
@@ -40,6 +44,7 @@ title = "Scope"
 position = Vector2i(50, 50)
 size = Vector2i(240, 240)
 unresizable = true
+always_on_top = true
 unfocusable = true
 mouse_passthrough = true
 maximize_disabled = true
