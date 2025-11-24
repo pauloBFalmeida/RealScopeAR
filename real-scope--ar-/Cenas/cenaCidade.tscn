@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bgacrv1ux3no1"]
+[gd_scene load_steps=10 format=3 uid="uid://bgacrv1ux3no1"]
 
 [ext_resource type="Environment" uid="uid://crinigoqygsya" path="res://Props/cidade/cidade_Environment.tres" id="1_r8l8p"]
 [ext_resource type="PackedScene" uid="uid://dqtqyoivpmwws" path="res://Assets/Predios/PrediosBackground/casa_city.glb" id="2_folum"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://bpgn4hk741yu5" path="res://Scripts/camera_player.gd" id="5_f5w0u"]
 [ext_resource type="Script" uid="uid://uf8ewtvxuuq7" path="res://Scripts/pivot_cam_scope.gd" id="6_f5w0u"]
 [ext_resource type="Environment" uid="uid://cudka5lj26d1l" path="res://Props/cidade/scope_cidade_Environment.tres" id="8_1nuil"]
+[ext_resource type="PackedScene" uid="uid://rgwuoe4gbpuy" path="res://Props/veiculos/carro_nissan.tscn" id="9_1nuil"]
 
 [node name="CenaCidade" type="Node3D"]
 
@@ -77,3 +78,6 @@ environment = ExtResource("8_1nuil")
 fov = 15.0
 near = 0.003
 far = 1550.61
+
+[node name="CarroNissan" parent="." instance=ExtResource("9_1nuil")]
+transform = Transform3D(-0.97305834, 0, 0.23055933, 0, 1, 0, -0.23055933, 0, -0.97305834, -1.2541876, 0.4907955, 14.046062)
