@@ -1,8 +1,8 @@
-[gd_scene load_steps=8 format=3 uid="uid://bgacrv1ux3no1"]
+[gd_scene load_steps=9 format=3 uid="uid://bgacrv1ux3no1"]
 
 [ext_resource type="Environment" uid="uid://crinigoqygsya" path="res://Props/cidade/cidade_Environment.tres" id="1_r8l8p"]
-[ext_resource type="PackedScene" uid="uid://dqtqyoivpmwws" path="res://Assets/PrediosBackground/casa_city.glb" id="2_folum"]
 [ext_resource type="PackedScene" uid="uid://k5taplvak5q0" path="res://Props/cidade/predios_proximos.tscn" id="3_f5w0u"]
+[ext_resource type="PackedScene" uid="uid://bch0364le75bv" path="res://Assets/Predios/PredioSolo/soloBuilding_img.glb" id="3_r8l8p"]
 [ext_resource type="Script" uid="uid://5k1qr7aa76nr" path="res://Scripts/jogador.gd" id="5_awfow"]
 [ext_resource type="Script" uid="uid://bpgn4hk741yu5" path="res://Scripts/camera_player.gd" id="5_f5w0u"]
 [ext_resource type="Script" uid="uid://uf8ewtvxuuq7" path="res://Scripts/pivot_cam_scope.gd" id="6_f5w0u"]
