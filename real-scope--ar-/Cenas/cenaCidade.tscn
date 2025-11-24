@@ -18,7 +18,7 @@ environment = ExtResource("1_r8l8p")
 transform = Transform3D(1.3306334, -0.014176747, 9.911065, 0.06945574, 9.99976, 0.0049786842, -9.910833, 0.068175554, 1.3307002, 0, 0.025, 897.209)
 
 [node name="PredioSolo" parent="." instance=ExtResource("3_r8l8p")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.040604, -0.21281385, 61.748497)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.040604, -0.28142023, 61.285233)
 
 [node name="PrediosProximos" parent="." instance=ExtResource("3_f5w0u")]
 
