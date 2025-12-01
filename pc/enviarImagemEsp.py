@@ -1,5 +1,6 @@
 import asyncio
 import websockets
+import struct
 
 import argparse
 
@@ -16,7 +17,6 @@ ESP32_PORT = 81
 SCREEN_WIDTH = 240
 SCREEN_HEIGHT = 240
 JPEG_QUALITY = 50
-TARGET_FPS = 20
 # --------------------
 
 def setup_screen_capture(window_name):
@@ -56,23 +56,39 @@ def capture_screen() -> Image:
     # mfcDC.DeleteDC()
     # win32gui.ReleaseDC(hwnd, hwndDC)
 
+    #PrintWindow Failed
     if result != 1:
-        #PrintWindow Failed
         print("Screen capture failed ", result)
     
     return im
 
+import time
+
+
 async def sender(websocket):
     """Intern Loop: send screen frames while the socket is open."""
+    period = 1 / TARGET_FPS
+    period_ms = (int) (period * 1000)
+    frame_idx = 0
+
     while True:
+        frame_idx = (frame_idx + 1) % TARGET_FPS # ?
+
+        t0 = time.perf_counter()
         img = capture_screen()
         buf = io.BytesIO()
         img.save(buf, format="JPEG", quality=JPEG_QUALITY)
         jpeg_data = buf.getvalue()
 
-        await websocket.send(f"JPEG_FRAME_SIZE:{len(jpeg_data)}")
-        await websocket.send(jpeg_data)
-        await asyncio.sleep(1 / TARGET_FPS)
+        print("frame_idx : " + str(frame_idx)) # ?
+
+        header = struct.pack('<HHHH', 0x4A50, len(jpeg_data), period_ms, frame_idx)
+        await websocket.send(header + jpeg_data)
+
+        elapsed = time.perf_counter() - t0
+        sleep_time = max(0, period - elapsed)
+        # print("elapsed ", elapsed, " sleep_time ", sleep_time, " sleep ", period )
+        await asyncio.sleep(period)
 
 def parse_args():
     parser = argparse.ArgumentParser(
@@ -85,12 +101,18 @@ def parse_args():
         "-w", "--win_name",
         default="Scope",
         help="Window Name (ex: \"Scope\")")
+    parser.add_argument(
+        "-f", "--target_fps",
+        default=25,
+        help="Target Frames per Second (ex: \"25\")")
     return parser.parse_args()
 
 async def main():
+    global TARGET_FPS
     args = parse_args()
     ESP32_IP = args.esp_ip
     WINDOW_NAME = args.win_name
+    TARGET_FPS = args.target_fps
 
     setup_screen_capture(WINDOW_NAME)
 
