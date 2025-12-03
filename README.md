@@ -1,6 +1,22 @@
 # RealScopeAR
 Jogo de AR
 
+# Scripts
+
+## PC -> ESP32
+
+Script em python, pode ser executador por ```python enviarImagemEsp.py -i "192.168.137.83" -w "Scope"```
+
+# Embarcados
+
+## Movement Tracking
+
+Gyroscopio e Acelerometro com "Kalman Filter" adaptado de [Hand-gesture-control-using-Arduino-and-ESP32](https://github.com/Circuit-Digest/Hand-gesture-control-using-ESP32/blob/main/code/Gesture_Control_Device_code/Gesture_Control_Device_code.ino)
+
+
+Bússula Magnética adaptado de [Adafruit HMC5883L Driver - Example](https://github.com/adafruit/Adafruit_HMC5883_Unified/blob/master/examples/magsensor/magsensor.ino)
+
+
 # Assets
 
 ## Predios:
