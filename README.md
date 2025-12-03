@@ -3,26 +3,31 @@ Jogo de AR
 
 # Scripts
 
-## PC Screen -> ESP32
+## PC
+
+### Enviar: Screen -> ESP32
 
 Script em python, pode ser executador por ```python enviarImagemEsp.py -i "192.168.137.83" -w "Scope"```
 
 Adaptado de [Esp32-screen-mirroring - V2](https://github.com/derdacavga/Esp32-screen-mirroring/tree/main/wireless_screen_share_project)
 
-## Movement Tracking -> Mouse 
+### Receber: Movement Tracking -> Mouse 
 
 Script em python, executado por ```python mouseByMov.py -p "COM5" -b "115200"```
 
 Adaptado de [Mouse_control_with_Python_Arduino_and_MPU6050](https://github.com/JRZ90/Mouse_control_with_Python_Arduino_and_MPU6050)
 
-# Embarcados
+## Embarcados
 
-## Movement Tracking
+### Receber: Screen -> ESP32
+
+Adaptado de [Esp32-screen-mirroring - V2](https://github.com/derdacavga/Esp32-screen-mirroring/tree/main/wireless_screen_share_project)
+
+### Enviar: Movement Tracking
 
 Gyroscopio e Acelerometro com "Kalman Filter" adaptado de [Hand-gesture-control-using-Arduino-and-ESP32](https://github.com/Circuit-Digest/Hand-gesture-control-using-ESP32/blob/main/code/Gesture_Control_Device_code/Gesture_Control_Device_code.ino)
 
 Bússula Magnética adaptado de [Adafruit HMC5883L Driver - Example](https://github.com/adafruit/Adafruit_HMC5883_Unified/blob/master/examples/magsensor/magsensor.ino)
-
 
 # Assets
 
